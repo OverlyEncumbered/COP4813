@@ -1,0 +1,62 @@
+[
+    {
+        "question": "Which political party led the Republic of China government when it relocated to Taiwan in 1949?",
+        "choices": ["Chinese Communist Party", "Kuomintang (Chinese Nationalist Party)", "China Democratic League"],
+        "correctIndex": 1
+    },
+    {
+        "question": "Which lithography technology uses 13.5-nanometer light to print tiny features on advanced chips?",
+        "choices": ["Deep ultraviolet (DUV) lithography", "Electron-beam lithography", "Extreme ultraviolet (EUV) lithography"],
+        "correctIndex": 2
+    },
+    {
+        "question": "In the Epic of Gilgamesh, who becomes Gilgamesh’s close friend and companion?",
+        "choices": ["Enkidu", "Humbaba", "Utnapishtim"],
+        "correctIndex": 0
+    },
+    {
+        "question": "In Book 22 of the Iliad, what did Achilles do with Hector’s body after killing him?",
+        "choices": ["He buried it outside Troy.", "He dragged it behind his chariot.", "He sent it back to Troy under a truce."],
+        "correctIndex": 1
+    },
+    {
+        "question": "What was the name of Alexander the Great’s famous horse?",
+        "choices": ["Pegasus", "Xanthus", "Bucephalus"],
+        "correctIndex": 2
+    },
+    {
+        "question": "In Mary Shelley’s Frankenstein, which poem by John Milton does the creature read?",
+        "choices": ["Comus", "Paradise Lost", "Samson Agonistes"],
+        "correctIndex": 1
+    },
+    {
+        "question": "Which ancient copper merchant received a complaint from a customer named Nanni on a clay tablet?",
+        "choices": ["Hammurabi", "Sargon", "Ea-nasir"],
+        "correctIndex": 2
+    },
+    {
+        "question": "In Monty Python and the Holy Grail, what does King Arthur ask when the bridgekeeper wants to know the airspeed of an unladen swallow?",
+        "choices": ["African or European?", "With or against the wind?", "In summer or winter?"],
+        "correctIndex": 0
+    },
+    {
+        "question": "Which can reach a higher temperature during a lightning strike?",
+        "choices": ["The surface of the Sun", "The air in the lightning channel", "Both reach the same temperature"],
+        "correctIndex": 1
+    },
+    {
+        "question": "Which shogunate lost power during Japan’s Meiji Restoration?",
+        "choices": ["Kamakura", "Ashikaga", "Tokugawa"],
+        "correctIndex": 2
+    },
+    {
+        "question": "How many keys does a standard modern piano have?",
+        "choices": ["88", "76", "96"],
+        "correctIndex": 0
+    },
+    {
+        "question": "What is the unicycling trick called where the rider moves forward by pushing the tire with their feet instead of pedaling?",
+        "choices": ["Idling", "Wheel walking", "Hopping"],
+        "correctIndex": 1
+    }
+]

@@ -1,0 +1,170 @@
+nav {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+main {
+    padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+h1 {
+    margin-bottom: 0.5rem;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 1.5rem;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin: 0 0 0.75rem;
+    padding: 0.65rem 0.25rem;
+    text-align: center;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+}
+
+.metrics dt {
+    font-size: 0.875rem;
+}
+
+.metrics dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.375rem;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    background: var(--color-surface);
+}
+
+button:not(:disabled):not([aria-disabled="true"]) {
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--color-primary-hover);
+    outline-offset: 2px;
+}
+
+.square {
+    aspect-ratio: 1;
+    padding: 0;
+    font-size: clamp(1.2rem, 5vw, 2rem);
+}
+
+.square[data-kind="exit"] {
+    background: #303b2b;
+}
+
+.square[data-kind="blocker"] {
+    color: #e6afa4;
+    background: #492924;
+}
+
+.square[data-kind="checkpoint"] {
+    color: #ebc477;
+}
+
+.square[data-kind="cleared"] {
+    color: #b4cca4;
+}
+
+.square[data-king="true"] {
+    color: var(--color-primary-hover);
+    background: #3e3019;
+}
+
+.square[aria-disabled="false"] {
+    border: 2px solid var(--color-primary);
+    background: #433721;
+}
+
+.square[aria-disabled="false"]:hover,
+#answers button:hover,
+#restart:not(:disabled):hover {
+    background: #554329;
+}
+
+#restart,
+#answers button {
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+}
+
+#restart:disabled {
+    opacity: 0.65;
+}
+
+#status {
+    min-height: 3em;
+    line-height: 1.45;
+}
+
+.game-details {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.game-details section {
+    padding: 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    line-height: 1.5;
+}
+
+.game-details h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+}
+
+.game-details ol {
+    padding-left: 1.4rem;
+}
+
+.game-details li + li {
+    margin-top: 0.4rem;
+}
+
+.game-details p:last-child {
+    margin-bottom: 0;
+}
+
+#answers {
+    display: grid;
+    gap: 0.4rem;
+}
+
+#answers button {
+    text-align: left;
+}
+
+@media (max-width: 690px) {
+    .game-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
