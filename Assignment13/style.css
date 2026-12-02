@@ -85,14 +85,6 @@ button:focus-visible {
     background: #492924;
 }
 
-.square[data-kind="checkpoint"] {
-    color: #ebc477;
-}
-
-.square[data-kind="cleared"] {
-    color: #b4cca4;
-}
-
 .square[data-king="true"] {
     color: var(--color-primary-hover);
     background: #3e3019;

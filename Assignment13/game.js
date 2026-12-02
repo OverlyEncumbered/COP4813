@@ -2,8 +2,7 @@
 
 const boardSize = 5;
 const start = 12;
-const blockers = new Set([7, 10, 14, 17]);
-const checkpoints = new Set([1, 11, 13, 23]);
+const startingBlockers = [7, 10, 14, 17];
 const exits = new Set([0, 4, 20, 24]);
 const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 
@@ -32,7 +31,7 @@ const squares = Array.from({ length: boardSize ** 2 }, (_, position) => {
 
 function availableMoves() {
     const destinations = new Set();
-    if (!round || round.activeQuestion || round.escaped) return destinations;
+    if (!round || round.pendingMove || round.escaped) return destinations;
 
     const row = Math.floor(round.king / boardSize);
     const column = round.king % boardSize;
@@ -41,7 +40,7 @@ function availableMoves() {
         let nextColumn = column + columnStep;
         while (nextRow >= 0 && nextRow < boardSize && nextColumn >= 0 && nextColumn < boardSize) {
             const destination = nextRow * boardSize + nextColumn;
-            if (blockers.has(destination)) break;
+            if (round.blockers.has(destination)) break;
             destinations.add(destination);
             nextRow += rowStep;
             nextColumn += columnStep;
@@ -52,20 +51,16 @@ function availableMoves() {
 
 function render() {
     const destinations = availableMoves();
-    const king = round?.king ?? start;
+    const king = round?.pendingMove?.destination ?? round?.king ?? start;
     squares.forEach((square, position) => {
         let kind = "open";
         let symbol = "";
-        if (blockers.has(position)) {
+        if (round ? round.blockers.has(position) : startingBlockers.includes(position)) {
             kind = "blocker";
             symbol = "■";
         } else if (exits.has(position)) {
             kind = "exit";
             symbol = "↗";
-        } else if (checkpoints.has(position)) {
-            const cleared = round?.cleared.has(position);
-            kind = cleared ? "cleared" : "checkpoint";
-            symbol = cleared ? "✓" : "?";
         }
 
         const isKing = position === king;
@@ -83,64 +78,61 @@ function render() {
     correct.textContent = round?.correct ?? 0;
     wrong.textContent = round?.wrong ?? 0;
     score.textContent = round
-        ? Math.max(0, 25 * round.correct - 5 * round.wrong + (round.escaped ? 50 : 0))
+        ? 25 * round.correct + (round.escaped ? 50 : 0)
         : 0;
 }
 
 function moveKing(destination) {
     if (!availableMoves().has(destination)) return;
 
-    round.king = destination;
-    round.moves += 1;
-    if (exits.has(destination)) {
-        round.escaped = true;
-        status.textContent = `The king escaped in ${round.moves} moves! Restart to play again.`;
-    } else if (checkpoints.has(destination) && !round.cleared.has(destination)) {
-        if (round.remainingQuestions.length === 0) {
-            round.remainingQuestions = [...questionBank];
-        }
-        const index = Math.floor(Math.random() * round.remainingQuestions.length);
-        [round.activeQuestion] = round.remainingQuestions.splice(index, 1);
-        showQuestion();
-        status.textContent = "Answer the checkpoint question to move again.";
-    } else {
-        status.textContent = "Choose another highlighted square.";
+    if (round.remainingQuestions.length === 0) {
+        round.remainingQuestions = [...questionBank];
     }
+    const index = Math.floor(Math.random() * round.remainingQuestions.length);
+    const [drawnQuestion] = round.remainingQuestions.splice(index, 1);
+    round.pendingMove = { destination, question: drawnQuestion };
+    status.textContent = "Answer the question to complete your move.";
     render();
+    showQuestion(drawnQuestion);
 }
 
-function showQuestion() {
-    const currentQuestion = round.activeQuestion;
+function showQuestion(currentQuestion) {
     question.textContent = currentQuestion.question;
     answers.replaceChildren();
     currentQuestion.choices.forEach((choice, index) => {
         const answer = document.createElement("button");
         answer.type = "button";
         answer.textContent = choice;
-        answer.addEventListener("click", () => submitAnswer(index, answer));
+        answer.addEventListener("click", () => submitAnswer(index));
         answers.append(answer);
     });
     trivia.hidden = false;
     answers.firstElementChild.focus();
 }
 
-function submitAnswer(index, answer) {
-    if (index === round.activeQuestion.correctIndex) {
+function submitAnswer(index) {
+    const { destination, question: currentQuestion } = round.pendingMove;
+    round.pendingMove = null;
+    trivia.hidden = true;
+    answers.replaceChildren();
+
+    if (index === currentQuestion.correctIndex) {
         round.correct += 1;
-        round.cleared.add(round.king);
-        round.activeQuestion = null;
-        trivia.hidden = true;
-        answers.replaceChildren();
-        status.textContent = "Correct! Choose a highlighted square to continue.";
-        render();
-        squares[round.king].focus();
+        round.moves += 1;
+        round.king = destination;
+        round.escaped = exits.has(destination);
+        status.textContent = round.escaped
+            ? `The king escaped in ${round.moves} moves! Restart to play again.`
+            : "Correct! Choose another highlighted square.";
     } else {
         round.wrong += 1;
-        answer.disabled = true;
-        status.textContent = `“${answer.textContent}” is incorrect. Try again.`;
-        render();
-        answers.querySelector("button:not(:disabled)").focus();
+        round.blockers.add(destination);
+        status.textContent = availableMoves().size === 0
+            ? "The square is blocked and the king has no moves left. You lose! Restart to try again."
+            : "Incorrect. The square is blocked and the king returned to his previous square.";
     }
+    render();
+    squares[round.king].focus();
 }
 
 function startRound() {
@@ -150,8 +142,8 @@ function startRound() {
         correct: 0,
         wrong: 0,
         escaped: false,
-        cleared: new Set(),
-        activeQuestion: null,
+        blockers: new Set(startingBlockers),
+        pendingMove: null,
         remainingQuestions: [...questionBank]
     };
     trivia.hidden = true;
