@@ -58,5 +58,35 @@
         "question": "What is the unicycling trick called where the rider moves forward by pushing the tire with their feet instead of pedaling?",
         "choices": ["Idling", "Wheel walking", "Hopping"],
         "correctIndex": 1
+    },
+    {
+        "question": "Which pope’s corpse was dug up and put on trial at the Cadaver Synod in 897?",
+        "choices": ["Formosus", "Boniface VI", "John VIII"],
+        "correctIndex": 0
+    },
+    {
+        "question": "When Sweden switched back to the Julian calendar in 1712, what extra date did it add?",
+        "choices": ["January 32", "February 30", "March 0"],
+        "correctIndex": 1
+    },
+    {
+        "question": "Which flightless bird did Australian soldiers try to cull with machine guns in 1932?",
+        "choices": ["Cassowary", "Ostrich", "Emu"],
+        "correctIndex": 2
+    },
+    {
+        "question": "What spilled from a ruptured storage tank and flooded part of Boston in 1919?",
+        "choices": ["Molasses", "Maple syrup", "Whale oil"],
+        "correctIndex": 0
+    },
+    {
+        "question": "What was the only casualty of the 1859 Pig War standoff between the United States and Britain?",
+        "choices": ["A potato farmer", "A pig", "A goat"],
+        "correctIndex": 1
+    },
+    {
+        "question": "What element did alchemist Hennig Brand isolate while experimenting with human urine?",
+        "choices": ["Sulfur", "Potassium", "Phosphorus"],
+        "correctIndex": 2
     }
 ]
